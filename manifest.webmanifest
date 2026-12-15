@@ -1,0 +1,22 @@
+{
+  "name": "عمر جروب — خدمات الدفع والشحن",
+  "short_name": "عمر جروب",
+  "description": "شحن رصيد، فواتير، باقات، تحويل فلوس، وأجهزة تكنولوجيا — من عمر جروب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F4EE",
+  "theme_color": "#0B1B2B",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "طلباتي", "url": "./#/orders" },
+    { "name": "شحن رصيد", "url": "./#/cat/recharge" }
+  ]
+}
