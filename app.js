@@ -10,8 +10,10 @@
     brand: 'عمر جروب',
     tagline: 'شحن · فواتير · تحويل · تكنولوجيا',
     whatsapp: CFG.whatsapp || '201000000000',
-    adminUser: 'admin',
-    adminPass: '1234',
+    staffUser: 'staff',
+    staffPass: '1234',
+    managerUser: 'manager',
+    managerPass: '1234',
     commissionPercent: 0,
     commissionFixed: 0,
     rechargePresets: [5, 10, 15, 20, 25, 50, 100],
@@ -84,44 +86,75 @@
   var CATS = [
     {
       id: 'recharge', title: 'شحن رصيد', icon: 'phone',
-      desc: 'كل الشبكات — على الهوا أو فكة',
+      desc: 'أورنج · فودافون · اتصالات · وي',
       services: [
-        { id: 'vodafone', name: 'فودافون', kind: 'recharge', brandColor: '#E60000' },
-        { id: 'orange', name: 'أورنج', kind: 'recharge', brandColor: '#FF7900' },
-        { id: 'etisalat', name: 'اتصالات', kind: 'recharge', brandColor: '#8AC43F' },
-        { id: 'we', name: 'وي', kind: 'recharge', brandColor: '#7B2D8B' }
+        { id: 'orange', name: 'أورنج', kind: 'recharge' },
+        { id: 'vodafone', name: 'فودافون', kind: 'recharge' },
+        { id: 'etisalat', name: 'اتصالات', kind: 'recharge' },
+        { id: 'we', name: 'وي', kind: 'recharge' }
       ]
     },
     {
-      id: 'bundles', title: 'باقات وإنترنت', icon: 'wifi',
-      desc: 'تجديد باقة، نت منزلي، أرضي',
+      id: 'transfer', title: 'تحويل أموال', icon: 'transfer',
+      desc: 'محافظ إلكترونية وإنستاباي',
       services: [
-        { id: 'mobile-bundle', name: 'تجديد باقة موبايل', icon: 'phone', fields: [
+        { id: 'vodafone-cash', name: 'فودافون كاش', icon: 'transfer', fields: [
+          F('target', 'رقم المحفظة اللي هتحوّل عليه', 'tel', { placeholder: '01xxxxxxxxx' }),
+          F('amount', 'المبلغ', 'amount')
+        ]},
+        { id: 'orange-cash', name: 'أورنج كاش', icon: 'transfer', fields: [
+          F('target', 'رقم المحفظة اللي هتحوّل عليه', 'tel', { placeholder: '01xxxxxxxxx' }),
+          F('amount', 'المبلغ', 'amount')
+        ]},
+        { id: 'etisalat-money', name: 'اتصالات موني', icon: 'transfer', fields: [
+          F('target', 'رقم المحفظة اللي هتحوّل عليه', 'tel', { placeholder: '01xxxxxxxxx' }),
+          F('amount', 'المبلغ', 'amount')
+        ]},
+        { id: 'we-pay', name: 'وي كاش / وي باي', icon: 'transfer', fields: [
+          F('target', 'رقم المحفظة اللي هتحوّل عليه', 'tel', { placeholder: '01xxxxxxxxx' }),
+          F('amount', 'المبلغ', 'amount')
+        ]},
+        { id: 'instapay', name: 'إنستاباي', icon: 'transfer', fields: [
+          F('target', 'رقم الموبايل أو عنوان إنستاباي', 'text', { placeholder: 'name@instapay أو 01xxxxxxxxx' }),
+          F('amount', 'المبلغ', 'amount')
+        ]},
+        { id: 'cairo-cash', name: 'القاهرة كاش', icon: 'transfer', soon: true }
+      ]
+    },
+    {
+      id: 'bills', title: 'فواتير وتجديد', icon: 'receipt',
+      desc: 'باقات، أرضي، جامعة، قروض',
+      services: [
+        { id: 'mobile-bundle', name: 'تجديد باقة', icon: 'phone', fields: [
           F('bundle', 'اسم الباقة أو فئتها', 'text', { placeholder: 'مثال: باقة ٢٠٠٠ دقيقة' }),
           F('target', 'رقم الموبايل', 'tel', { placeholder: '01xxxxxxxxx' }),
           F('amount', 'قيمة الباقة', 'amount', { optional: true })
         ]},
-        { id: 'adsl', name: 'نت منزلي (ADSL)', icon: 'wifi', fields: [
+        { id: 'landline-renew', name: 'تليفون أرضي', icon: 'receipt', fields: [
           F('target', 'رقم التليفون الأرضي', 'landline', { placeholder: '02xxxxxxxx' }),
           F('amount', 'قيمة الاشتراك', 'amount', { optional: true })
         ]},
-        { id: 'landline', name: 'فاتورة تليفون أرضي', icon: 'receipt', fields: [
+        { id: 'landline-bill', name: 'دفع فاتورة أرضي', icon: 'receipt', fields: [
           F('target', 'رقم التليفون الأرضي', 'landline', { placeholder: '02xxxxxxxx' }),
           F('amount', 'قيمة الفاتورة', 'amount', { optional: true })
-        ]}
-      ]
-    },
-    {
-      id: 'utilities', title: 'كهرباء ومياه وغاز', icon: 'bolt',
-      desc: 'فواتير المرافق وشحن الكارت',
-      services: [
-        { id: 'elec', name: 'كهرباء — عداد منزلي', icon: 'bolt', fields: [
+        ]},
+        { id: 'university', name: 'مصاريف جامعة', icon: 'cap', fields: [
+          F('entity', 'الجامعة والكلية', 'text', { placeholder: 'مثال: جامعة الزقازيق — تجارة' }),
+          F('account', 'كود الطالب أو رقم الجلوس', 'text', {}),
+          F('amount', 'المبلغ المطلوب', 'amount', { optional: true })
+        ]},
+        { id: 'fawrypay', name: 'فوري باي', icon: 'transfer', fields: [
+          F('amount', 'المبلغ', 'amount'),
+          F('note', 'ملاحظات', 'textarea', { optional: true })
+        ]},
+        { id: 'loans', name: 'قروض وأقساط', icon: 'receipt', fields: [
+          F('entity', 'الجهة أو الشركة', 'text', { placeholder: 'مثال: فاليو / أمان / تمويلي' }),
+          F('account', 'رقم العقد أو العميل', 'text', {}),
+          F('amount', 'قيمة القسط', 'amount', { optional: true })
+        ]},
+        { id: 'elec', name: 'كهرباء', icon: 'bolt', fields: [
           F('account', 'رقم العداد أو الاشتراك', 'text', { placeholder: 'رقم المشترك' }),
           F('amount', 'قيمة الفاتورة', 'amount', { optional: true })
-        ]},
-        { id: 'elec-card', name: 'كهرباء — عداد كارت', icon: 'bolt', fields: [
-          F('account', 'رقم العداد', 'text', {}),
-          F('amount', 'قيمة الشحن', 'amount')
         ]},
         { id: 'water', name: 'مياه', icon: 'bolt', fields: [
           F('account', 'رقم الاشتراك', 'text', {}),
@@ -134,67 +167,20 @@
       ]
     },
     {
-      id: 'education', title: 'مصاريف تعليم', icon: 'cap',
-      desc: 'جامعات ومدارس ورسوم',
+      id: 'products', title: 'منتجات', icon: 'bag',
+      desc: 'سماعات، شواحن، بطاريات، اسكرينات',
       services: [
-        { id: 'university', name: 'مصاريف جامعة', icon: 'cap', fields: [
-          F('entity', 'الجامعة والكلية', 'text', { placeholder: 'مثال: جامعة الزقازيق — تجارة' }),
-          F('account', 'كود الطالب أو رقم الجلوس', 'text', {}),
-          F('amount', 'المبلغ المطلوب', 'amount', { optional: true })
-        ]},
-        { id: 'school', name: 'مصاريف مدارس', icon: 'cap', fields: [
-          F('entity', 'اسم المدرسة', 'text', {}),
-          F('student', 'اسم الطالب', 'text', {}),
-          F('grade', 'الصف الدراسي', 'text', {}),
-          F('amount', 'المبلغ', 'amount', { optional: true })
-        ]}
+        { id: 'earbuds', name: 'سماعات', icon: 'bag', kind: 'product' },
+        { id: 'charger', name: 'شواحن', icon: 'bag', kind: 'product' },
+        { id: 'battery', name: 'بطاريات', icon: 'bag', kind: 'product' },
+        { id: 'screen', name: 'اسكرينات', icon: 'bag', kind: 'product' },
+        { id: 'keyboard', name: 'كيبورد', icon: 'bag', kind: 'product' },
+        { id: 'mouse', name: 'ماوس', icon: 'bag', kind: 'product' }
       ]
     },
     {
-      id: 'installments', title: 'أقساط وقروض', icon: 'receipt',
-      desc: 'أقساط شهرية وتمويل',
-      services: [
-        { id: 'installment', name: 'قسط شهري', icon: 'receipt', fields: [
-          F('entity', 'الجهة أو الشركة', 'text', { placeholder: 'مثال: فاليو / أمان / تمويلي' }),
-          F('account', 'رقم العقد أو العميل', 'text', {}),
-          F('amount', 'قيمة القسط', 'amount', { optional: true })
-        ]},
-        { id: 'micro', name: 'تمويل متناهي الصغر', icon: 'receipt', fields: [
-          F('entity', 'الجهة', 'text', {}),
-          F('account', 'رقم العميل', 'text', {}),
-          F('amount', 'المبلغ', 'amount', { optional: true })
-        ]}
-      ]
-    },
-    {
-      id: 'insurance', title: 'تأمين ونقابات', icon: 'shield',
-      desc: 'أقساط تأمين واشتراكات',
-      services: [
-        { id: 'insurance', name: 'قسط تأمين', icon: 'shield', fields: [
-          F('entity', 'شركة التأمين', 'text', {}),
-          F('account', 'رقم الوثيقة', 'text', {}),
-          F('amount', 'المبلغ', 'amount', { optional: true })
-        ]},
-        { id: 'syndicate', name: 'اشتراك نقابة', icon: 'shield', fields: [
-          F('entity', 'النقابة', 'text', {}),
-          F('account', 'رقم العضوية', 'text', {}),
-          F('amount', 'المبلغ', 'amount', { optional: true })
-        ]}
-      ]
-    },
-    {
-      id: 'donations', title: 'تبرعات', icon: 'heart',
-      desc: 'تبرع لمؤسسات خيرية',
-      services: [
-        { id: 'donate', name: 'تبرع', icon: 'heart', fields: [
-          F('entity', 'الجهة', 'select', { options: ['مصر الخير', 'بنك الطعام المصري', 'جمعية الأورمان', 'تحيا مصر', 'رسالة', 'جهة أخرى'] }),
-          F('amount', 'قيمة التبرع', 'amount')
-        ]}
-      ]
-    },
-    {
-      id: 'cards', title: 'كروت وألعاب', icon: 'gamepad',
-      desc: 'بلايستيشن، إكس بوكس، ستيم',
+      id: 'more', title: 'خدمات أخرى', icon: 'doc',
+      desc: 'كروت، تبرعات، طيران، تأمين',
       services: [
         { id: 'psn', name: 'بلايستيشن', icon: 'gamepad', fields: [
           F('item', 'نوع الكارت أو الفئة', 'text', { placeholder: 'مثال: 10$ / Plus' }),
@@ -216,13 +202,11 @@
           F('item', 'اسم اللعبة والباقة', 'text', { placeholder: 'مثال: ببجي ٦٠٠ شدة' }),
           F('account', 'الآيدي أو رقم الحساب', 'text', {}),
           F('amount', 'القيمة', 'amount', { optional: true })
-        ]}
-      ]
-    },
-    {
-      id: 'travel', title: 'طيران ومواصلات', icon: 'plane',
-      desc: 'تذاكر طيران وقطارات',
-      services: [
+        ]},
+        { id: 'donate', name: 'تبرع', icon: 'heart', fields: [
+          F('entity', 'الجهة', 'select', { options: ['مصر الخير', 'بنك الطعام المصري', 'جمعية الأورمان', 'تحيا مصر', 'رسالة', 'جهة أخرى'] }),
+          F('amount', 'قيمة التبرع', 'amount')
+        ]},
         { id: 'flight', name: 'تذاكر طيران', icon: 'plane', fields: [
           F('entity', 'شركة الطيران', 'text', { optional: true }),
           F('route', 'المسار', 'text', { placeholder: 'من — إلى' }),
@@ -235,56 +219,17 @@
           F('date', 'تاريخ السفر', 'date', { optional: true }),
           F('qty', 'عدد التذاكر', 'number', { placeholder: '1' }),
           F('amount', 'المبلغ', 'amount', { optional: true })
-        ]}
-      ]
-    },
-    {
-      id: 'transfer', title: 'تحويل فلوس', icon: 'transfer',
-      desc: 'محافظ، تحويل بنكي، فوري باي',
-      services: [
-        { id: 'wallet', name: 'تحويل محفظة', icon: 'transfer', fields: [
-          F('entity', 'المحفظة', 'select', { options: ['فودافون كاش', 'اتصالات كاش', 'أورنج كاش', 'وي باي'] }),
-          F('target', 'رقم المحفظة المستقبلة', 'tel', { placeholder: '01xxxxxxxxx' }),
-          F('amount', 'المبلغ', 'amount')
         ]},
-        { id: 'bank', name: 'إيداع / تحويل بنكي', icon: 'transfer', fields: [
-          F('entity', 'البنك', 'text', {}),
-          F('account', 'رقم الحساب أو الآيبان', 'text', {}),
-          F('amount', 'المبلغ', 'amount')
+        { id: 'insurance', name: 'قسط تأمين', icon: 'shield', fields: [
+          F('entity', 'شركة التأمين', 'text', {}),
+          F('account', 'رقم الوثيقة', 'text', {}),
+          F('amount', 'المبلغ', 'amount', { optional: true })
         ]},
-        { id: 'fawrypay', name: 'فوري باي (دفع بكارت)', icon: 'transfer', fields: [
-          F('amount', 'المبلغ', 'amount'),
-          F('note', 'ملاحظات', 'textarea', { optional: true })
-        ]}
-      ]
-    },
-    {
-      id: 'fines', title: 'مخالفات ورسوم', icon: 'doc',
-      desc: 'مخالفات مرورية ورسوم حكومية',
-      services: [
         { id: 'traffic', name: 'مخالفات مرورية', icon: 'doc', fields: [
           F('plate', 'رقم اللوحة', 'text', {}),
           F('account', 'رقم المخالفة', 'text', { optional: true }),
           F('amount', 'المبلغ', 'amount', { optional: true })
-        ]},
-        { id: 'gov', name: 'رسوم حكومية', icon: 'doc', fields: [
-          F('entity', 'نوع الرسوم', 'text', {}),
-          F('account', 'رقم أو كود الخدمة', 'text', {}),
-          F('amount', 'المبلغ', 'amount', { optional: true })
         ]}
-      ]
-    },
-    {
-      id: 'store', title: 'المتجر والتكنولوجيا', icon: 'bag',
-      desc: 'كيبورد، ماوس، شواحن، شاشات',
-      services: [
-        { id: 'keyboard', name: 'كيبورد', icon: 'bag', kind: 'product' },
-        { id: 'mouse', name: 'ماوس', icon: 'bag', kind: 'product' },
-        { id: 'charger', name: 'شاحن', icon: 'bag', kind: 'product' },
-        { id: 'powerbank', name: 'بطارية / باور بانك', icon: 'bag', kind: 'product' },
-        { id: 'screen', name: 'شاشة', icon: 'bag', kind: 'product' },
-        { id: 'earbuds', name: 'إيربودز / سماعات', icon: 'bag', kind: 'product' },
-        { id: 'tech-other', name: 'أي حاجة تكنولوجيا', icon: 'bag', kind: 'product' }
       ]
     }
   ];
@@ -405,7 +350,8 @@
   }
   function footer() {
     return '<footer class="og-foot"><div>نسخة تجريبية · ' + esc(settings().brand) +
-      '</div><div><a href="#/admin">' + ic('lock', 'og-small') + ' دخول الإدارة</a></div></footer>';
+      '</div><div class="og-foot-links"><a href="#/staff">' + ic('user') + ' دخول الموظف</a>' +
+      '<a href="#/manager">' + ic('lock') + ' دخول المدير</a></div></footer>';
   }
 
   /* ---------------- home ---------------- */
@@ -423,8 +369,8 @@
       '<div class="og-hero-meta">' +
         '<span class="og-chip-meta">شحن كل الشبكات</span>' +
         '<span class="og-chip-meta">فواتير ومرافق</span>' +
-        '<span class="og-chip-meta">تحويل فلوس</span>' +
-        '<span class="og-chip-meta">أجهزة تكنولوجيا</span>' +
+        '<span class="og-chip-meta">تحويل أموال</span>' +
+        '<span class="og-chip-meta">منتجات</span>' +
       '</div></section>';
 
     html += '<div class="og-search">' + ic('search') +
@@ -482,6 +428,12 @@
     html += '<div class="og-review-head"><span class="og-tile-ic">' + ic(c.icon) + '</span>' +
       '<div><h1 class="og-h1">' + esc(c.title) + '</h1><p class="og-sub">' + esc(c.desc) + '</p></div></div>';
     html += '<div class="og-list">' + c.services.map(function (sv) {
+      if (sv.soon) {
+        return '<div class="og-item" style="opacity:.55;cursor:default">' +
+          '<span class="og-item-ic">' + ic(sv.icon || c.icon) + '</span>' +
+          '<span class="og-item-txt"><b>' + esc(sv.name) + '</b></span>' +
+          '<span class="og-pill og-pill--new">قريبًا</span></div>';
+      }
       return '<a class="og-item" href="#/svc/' + c.id + '/' + sv.id + '">' +
         '<span class="og-item-ic">' + ic(sv.icon || c.icon) + '</span>' +
         '<span class="og-item-txt"><b>' + esc(sv.name) + '</b></span>' +
@@ -710,7 +662,7 @@
     return html;
   }
 
-  /* ---------------- login ---------------- */
+  /* ---------------- logins ---------------- */
   function renderLogin() {
     var html = topbar({});
     html += '<main class="og-main"><div class="og-wrap og-wrap--narrow">';
@@ -729,41 +681,94 @@
       '<button class="og-btn og-btn--primary" type="submit">دخول</button>' +
       '</form>';
     html += '<div class="og-note">' + ic('lock') + '<span>بياناتك بتتحفظ على جهازك بس — مفيش تسجيل على سيرفر ومفيش دفع داخل التطبيق.</span></div>';
-    html += footer() + '</div></main>';
+    html += '<div class="og-roles"><a href="#/staff">' + ic('user') + 'دخول الموظف</a><a href="#/manager">' + ic('gear') + 'دخول المدير</a></div>';
+    html += '</div></main>';
     return html;
   }
 
-  /* ---------------- admin ---------------- */
-  var adminState = { filter: 'all', q: '' };
-
-  function renderAdminLogin() {
+  function renderRoleLogin(role) {
+    var isMgr = role === 'manager';
     var html = topbar({ right: ordersBtn() });
     html += '<main class="og-main"><div class="og-wrap og-wrap--narrow">';
-    html += '<div class="og-review-head"><span class="og-tile-ic">' + ic('lock') + '</span>' +
-      '<div><h1 class="og-h1">دخول الإدارة</h1><p class="og-sub">لوحة تحكم المحل — الطلبات والإعدادات.</p></div></div>';
-    html += '<form class="og-form" id="admin-form" novalidate>' +
-      '<div class="og-field"><label for="ad_user">اسم المستخدم</label>' +
-      '<input class="og-input" id="ad_user" type="text" autocomplete="username" value=""></div>' +
-      '<div class="og-field"><label for="ad_pass">كلمة السر</label>' +
-      '<input class="og-input" id="ad_pass" type="password" autocomplete="current-password" value=""></div>' +
-      '<div class="og-err" id="err_admin" hidden></div>' +
+    html += '<div class="og-review-head"><span class="og-tile-ic">' + ic(isMgr ? 'gear' : 'user') + '</span>' +
+      '<div><h1 class="og-h1">دخول ' + (isMgr ? 'المدير' : 'الموظف') + '</h1>' +
+      '<p class="og-sub">' + (isMgr ? 'كل الطلبات اللي جت واتنفذت.' : 'تنفيذ طلبات العملاء.') + '</p></div></div>';
+    html += '<form class="og-form" id="role-form" data-role="' + role + '" novalidate>' +
+      '<div class="og-field"><label for="rl_user">اسم المستخدم</label>' +
+      '<input class="og-input" id="rl_user" type="text" autocomplete="username" dir="ltr"></div>' +
+      '<div class="og-field"><label for="rl_pass">كلمة السر</label>' +
+      '<input class="og-input" id="rl_pass" type="password" autocomplete="current-password" dir="ltr"></div>' +
+      '<div class="og-err" id="err_role" hidden></div>' +
       '<button class="og-btn og-btn--dark" type="submit">دخول</button></form>';
-    html += '<div class="og-note">' + ic('info') + '<span>بيانات الدخول الافتراضية <b>admin / 1234</b> — تتغير من إعدادات الإدارة.</span></div>';
-    html += footer() + '</div></main>';
+    html += '<div class="og-note">' + ic('info') + '<span>افتراضي للتجربة: <b>' + (isMgr ? 'manager' : 'staff') + ' / 1234</b> — يتغيّر من إعدادات المدير.</span></div>';
+    html += '<div class="og-roles"><a href="#/">' + ic('back') + 'رجوع لدخول العملاء</a></div>';
+    html += '</div></main>';
     return html;
   }
+
+  /* ---------------- staff ---------------- */
+  function renderStaffHome() {
+    var ses = session() || {};
+    var all = orders().slice().sort(function (x, y) { return new Date(y.ts) - new Date(x.ts); });
+    var news = all.filter(function (o) { return o.status === 'new'; });
+    var done = all.filter(function (o) { return o.status === 'done'; });
+    var html = topbar({ right: '<button class="og-iconbtn" data-act="logout" aria-label="خروج">' + ic('user') + '</button>' });
+    html += '<main class="og-main"><div class="og-wrap">';
+    html += '<div class="og-spread"><div><h1 class="og-h1">طلبات العملاء</h1>' +
+      '<p class="og-sub">أهلاً ' + esc(ses.name || '') + ' — نفّذ الطلب وعلّمه «تم».</p></div>' +
+      '<a class="og-btn og-btn--ghost og-btn--sm" href="#/manager">' + ic('gear') + 'المدير</a></div>';
+    html += '<div class="og-stats" style="grid-template-columns:repeat(2,1fr)">' +
+      '<div class="og-stat"><span>طلبات جديدة</span><b>' + news.length + '</b></div>' +
+      '<div class="og-stat"><span>تم تنفيذها</span><b>' + done.length + '</b></div></div>';
+    if (!all.length) {
+      html += '<div class="og-empty">' + ic('orders') + 'مفيش طلبات لسه على الجهاز ده.<br>الطلبات بتوصل كمان على واتساب المحل.</div>';
+    } else {
+      html += all.map(orderCard).join('');
+    }
+    html += '</div></main>';
+    return html;
+  }
+
+  function orderCard(o) {
+    var cls = o.status === 'done' ? 'done' : o.status === 'cancel' ? 'cancel' : 'new';
+    var label = o.status === 'done' ? 'تم' : o.status === 'cancel' ? 'ملغي' : 'جديد';
+    return '<div class="og-order-admin">' +
+      '<div class="og-order-top"><div><b>' + esc(o.serviceName) + '</b>' +
+      '<div class="og-small og-muted">' + esc(o.id) + ' · ' + fmtDateHTML(o.ts) + '</div></div>' +
+      '<span class="og-pill og-pill--' + cls + '">' + label + '</span></div>' +
+      '<div class="og-spread" style="margin-top:8px"><span class="og-small">' + esc(o.customer.name) + ' · <span dir="ltr">' + esc(o.customer.phone) + '</span></span>' +
+      '<b style="font-size:14px">' + (o.total != null ? egp(o.total) : 'حسب المحل') + '</b></div>' +
+      (o.executedBy ? '<div class="og-small og-muted" style="margin-top:4px">نُفّذ بواسطة: ' + esc(o.executedBy) + '</div>' : '') +
+      '<details class="og-details"><summary class="og-small" style="cursor:pointer;color:#6C7B89;font-weight:700">التفاصيل</summary>' +
+        '<dl class="og-rows" style="margin:8px 0 0">' + (o.fields || []).map(function (f) {
+          return '<div class="og-rowline"><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>';
+        }).join('') +
+        (o.amount != null ? '<div class="og-rowline"><dt>المبلغ</dt><dd>' + egp(o.amount) + '</dd></div>' : '') +
+        (o.commission > 0 ? '<div class="og-rowline"><dt>العمولة</dt><dd>' + egp(o.commission) + '</dd></div>' : '') +
+        '</dl>' +
+        '<div style="margin-top:10px"><a class="og-btn og-btn--ghost og-btn--sm" href="' + esc(waLink(orderText(o))) + '" target="_blank" rel="noopener">' + ic('wa') + 'إرسال على واتساب</a></div>' +
+      '</details>' +
+      '<div class="og-status-btns">' +
+        '<button class="og-chip' + (o.status === 'new' ? ' is-on' : '') + '" data-act="status" data-id="' + esc(o.id) + '" data-val="new">جديد</button>' +
+        '<button class="og-chip' + (o.status === 'done' ? ' is-on' : '') + '" data-act="status" data-id="' + esc(o.id) + '" data-val="done">تم التنفيذ</button>' +
+        '<button class="og-chip' + (o.status === 'cancel' ? ' is-on' : '') + '" data-act="status" data-id="' + esc(o.id) + '" data-val="cancel">ملغي</button>' +
+      '</div></div>';
+  }
+
+  /* ---------------- manager ---------------- */
+  var adminState = { filter: 'all', q: '' };
 
   function adminOrders() {
     var list = orders().slice().sort(function (a, b) { return new Date(b.ts) - new Date(a.ts); });
     return list.filter(function (o) {
       if (adminState.filter !== 'all' && o.status !== adminState.filter) return false;
       if (!adminState.q) return true;
-      var hay = (o.id + ' ' + o.customer.name + ' ' + o.customer.phone + ' ' + o.serviceName + ' ' + o.catTitle).toLowerCase();
+      var hay = (o.id + ' ' + o.customer.name + ' ' + o.customer.phone + ' ' + o.serviceName + ' ' + o.catTitle + ' ' + (o.executedBy || '')).toLowerCase();
       return hay.indexOf(adminState.q.toLowerCase()) !== -1;
     });
   }
 
-  function renderAdminHome() {
+  function renderManagerHome() {
     var all = orders();
     var news = all.filter(function (o) { return o.status === 'new'; }).length;
     var done = all.filter(function (o) { return o.status === 'done'; });
@@ -772,69 +777,39 @@
     var s = settings();
     var html = topbar({ right: '<button class="og-iconbtn" data-act="logout" aria-label="خروج">' + ic('user') + '</button>' });
     html += '<main class="og-main"><div class="og-wrap">';
-    html += '<div class="og-spread"><div><h1 class="og-h1">لوحة التحكم</h1>' +
-      '<p class="og-sub">كل الطلبات اللي اتعملت من الجهاز ده.</p></div>' +
-      '<a class="og-btn og-btn--ghost og-btn--sm" href="#/admin/settings">' + ic('gear') + 'الإعدادات</a></div>';
-
+    html += '<div class="og-spread"><div><h1 class="og-h1">لوحة المدير</h1>' +
+      '<p class="og-sub">كل الطلبات اللي جت واتنفذت، ومين نفّذها.</p></div>' +
+      '<a class="og-btn og-btn--ghost og-btn--sm" href="#/manager/settings">' + ic('gear') + 'الإعدادات</a></div>';
     html += '<div class="og-banner" style="margin-top:14px">' + ic('info') +
       '<div>رقم واتساب استقبال الطلبات: <code>+' + esc(digits(s.whatsapp)) + '</code>' +
       (digits(s.whatsapp) === digits(CFG.whatsapp || '') ? ' — الرقم مؤقت (من إعدادات التطبيق).' : ' — متغيّر على الجهاز ده.') +
       '</div></div>';
-
     html += '<div class="og-stats">' +
       '<div class="og-stat"><span>إجمالي الطلبات</span><b>' + all.length + '</b></div>' +
       '<div class="og-stat"><span>طلبات جديدة</span><b>' + news + '</b></div>' +
       '<div class="og-stat"><span>تم تنفيذها</span><b>' + done.length + '</b></div>' +
       '<div class="og-stat"><span>عمولات محصّلة</span><b style="font-size:17px">' + egp(comm) + '</b></div>' +
       '</div>';
-
     html += '<div class="og-search" style="margin:6px 0 12px">' + ic('search') +
-      '<input id="aq" type="search" placeholder="دوّر برقم الطلب أو اسم العميل أو رقمه" value="' + esc(adminState.q) + '"></div>';
+      '<input id="aq" type="search" placeholder="دوّر برقم الطلب أو اسم العميل أو الموظف" value="' + esc(adminState.q) + '"></div>';
     html += '<div class="og-filters">' + [['all', 'الكل'], ['new', 'جديد'], ['done', 'تم'], ['cancel', 'ملغي']].map(function (f) {
       return '<button class="og-chip' + (adminState.filter === f[0] ? ' is-on' : '') + '" data-act="filter" data-val="' + f[0] + '">' + f[1] + '</button>';
     }).join('') + '</div>';
-
-    if (!list.length) {
-      html += '<div class="og-empty">' + ic('orders') + 'مفيش طلبات في الفلتر ده.</div>';
-    } else {
-      html += list.map(function (o) {
-        var cls = o.status === 'done' ? 'done' : o.status === 'cancel' ? 'cancel' : 'new';
-        var label = o.status === 'done' ? 'تم' : o.status === 'cancel' ? 'ملغي' : 'جديد';
-        return '<div class="og-order-admin">' +
-          '<div class="og-order-top"><div><b>' + esc(o.serviceName) + '</b>' +
-          '<div class="og-small og-muted">' + esc(o.id) + ' · ' + fmtDateHTML(o.ts) + '</div></div>' +
-          '<span class="og-pill og-pill--' + cls + '">' + label + '</span></div>' +
-          '<div class="og-spread" style="margin-top:8px"><span class="og-small">' + esc(o.customer.name) + ' · <span dir="ltr">' + esc(o.customer.phone) + '</span></span>' +
-          '<b style="font-size:14px">' + (o.total != null ? egp(o.total) : 'حسب المحل') + '</b></div>' +
-          '<details class="og-details"><summary class="og-small" style="cursor:pointer;color:#6C7B89;font-weight:700">التفاصيل</summary>' +
-            '<dl class="og-rows" style="margin:8px 0 0">' + (o.fields || []).map(function (f) {
-              return '<div class="og-rowline"><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>';
-            }).join('') +
-            (o.amount != null ? '<div class="og-rowline"><dt>المبلغ</dt><dd>' + egp(o.amount) + '</dd></div>' : '') +
-            (o.commission > 0 ? '<div class="og-rowline"><dt>العمولة</dt><dd>' + egp(o.commission) + '</dd></div>' : '') +
-            '</dl>' +
-            '<div style="margin-top:10px"><a class="og-btn og-btn--ghost og-btn--sm" href="' + esc(waLink(orderText(o))) + '" target="_blank" rel="noopener">' + ic('wa') + 'إعادة إرسال على واتساب</a></div>' +
-          '</details>' +
-          '<div class="og-status-btns">' +
-            '<button class="og-chip' + (o.status === 'new' ? ' is-on' : '') + '" data-act="status" data-id="' + esc(o.id) + '" data-val="new">جديد</button>' +
-            '<button class="og-chip' + (o.status === 'done' ? ' is-on' : '') + '" data-act="status" data-id="' + esc(o.id) + '" data-val="done">تم</button>' +
-            '<button class="og-chip' + (o.status === 'cancel' ? ' is-on' : '') + '" data-act="status" data-id="' + esc(o.id) + '" data-val="cancel">ملغي</button>' +
-          '</div></div>';
-      }).join('');
-    }
+    if (!list.length) html += '<div class="og-empty">' + ic('orders') + 'مفيش طلبات في الفلتر ده.</div>';
+    else html += list.map(orderCard).join('');
     html += '</div></main>';
     return html;
   }
 
-  function renderAdminSettings() {
+  function renderManagerSettings() {
     var s = settings();
-    var html = topbar({ right: '<a class="og-iconbtn" href="#/admin" aria-label="رجوع">' + ic('back') + '</a>' });
+    var html = topbar({ right: '<a class="og-iconbtn" href="#/manager" aria-label="رجوع">' + ic('back') + '</a>' });
     html += '<main class="og-main"><div class="og-wrap og-wrap--narrow">';
-    html += '<h1 class="og-h1">إعدادات الإدارة</h1><p class="og-sub">كل الأرقام والنسب هنا — مفيش أي حاجة متحسبة من التطبيق لوحده.</p>';
+    html += '<h1 class="og-h1">إعدادات المدير</h1><p class="og-sub">كل الأرقام والنسب هنا — مفيش أي حاجة متحسبة من التطبيق لوحده.</p>';
     html += '<form class="og-settings" id="set-form">';
     html += '<div class="og-field"><label>رقم واتساب استقبال الطلبات</label>' +
       '<input class="og-input" id="st_wa" type="tel" inputmode="numeric" dir="ltr" value="' + esc(s.whatsapp) + '">' +
-      '<div class="og-hint">بالصيغة الدولية بدون + (مثال: 201012345678). الرقم الافتراضي لكل الأجهزة في ملف <b>config.js</b> — التغيير هنا يخص الجهاز ده.</div></div>';
+      '<div class="og-hint">بالصيغة الدولية بدون + (مثال: 201012345678). افتح نفس الرقم على واتساب الويب في المحل عشان الإشعار ييجي على الكمبيوتر. الرقم الافتراضي لكل الأجهزة في <b>config.js</b>.</div></div>';
     html += '<div class="og-field"><label>نسبة العمولة على المدفوعات (%)</label>' +
       '<input class="og-input" id="st_pct" type="number" min="0" step="0.5" value="' + esc(s.commissionPercent) + '">' +
       '<div class="og-hint">٠ = مفيش عمولة. لو حطيت نسبة، بتتحسب على مبلغ الطلب وتظهر في المراجعة.</div></div>';
@@ -842,13 +817,15 @@
       '<input class="og-input" id="st_fixed" type="number" min="0" step="0.5" value="' + esc(s.commissionFixed) + '"></div>';
     html += '<div class="og-field"><label>فئات الشحن السريع (بالجنيه، مفصولة بفاصلة)</label>' +
       '<input class="og-input" id="st_presets" type="text" dir="ltr" value="' + esc((s.rechargePresets || []).join(',')) + '"></div>';
-    html += '<div class="og-field"><label>ملاحظة المتجر</label>' +
+    html += '<div class="og-field"><label>ملاحظة المنتجات</label>' +
       '<textarea class="og-textarea" id="st_store">' + esc(s.storeNote) + '</textarea></div>';
-    html += '<div class="og-field"><label>كلمة سر الإدارة الجديدة</label>' +
-      '<input class="og-input" id="st_pass" type="password" placeholder="سيبها فاضية لو مش عايز تغيّرها">' +
+    html += '<div class="og-field"><label>كلمة سر الموظف الجديدة</label>' +
+      '<input class="og-input" id="st_staff" type="password" dir="ltr" placeholder="سيبها فاضية لو مش عايز تغيّرها"></div>';
+    html += '<div class="og-field"><label>كلمة سر المدير الجديدة</label>' +
+      '<input class="og-input" id="st_pass" type="password" dir="ltr" placeholder="سيبها فاضية لو مش عايز تغيّرها">' +
       '<div class="og-hint">بتتحفظ على الجهاز ده — للتجربة بس، مش حماية حقيقية.</div></div>';
     html += '<button class="og-btn og-btn--primary" type="submit">حفظ الإعدادات</button>';
-    html += '<a class="og-btn og-btn--ghost" href="#/admin">رجوع للوحة التحكم</a>';
+    html += '<a class="og-btn og-btn--ghost" href="#/manager">رجوع للوحة المدير</a>';
     html += '</form></div></main>';
     return html;
   }
@@ -865,11 +842,17 @@
     var parts = currentParts();
     var view = parts[0] || 'home';
     var ses = session();
+    var role = ses ? (ses.role || 'customer') : null;
     var html;
-    if (view === 'admin') {
-      if (!(ses && ses.admin)) html = renderAdminLogin();
-      else html = parts[1] === 'settings' ? renderAdminSettings() : renderAdminHome();
-    } else if (!ses) {
+    if (view === 'manager' || view === 'admin') {
+      if (role !== 'manager') html = renderRoleLogin('manager');
+      else html = parts[1] === 'settings' ? renderManagerSettings() : renderManagerHome();
+    } else if (view === 'staff') {
+      if (role !== 'staff' && role !== 'manager') html = renderRoleLogin('staff');
+      else html = renderStaffHome();
+    } else if (!ses || role !== 'customer') {
+      if (role === 'staff') { location.hash = '#/staff'; return; }
+      if (role === 'manager') { location.hash = '#/manager'; return; }
       html = renderLogin();
     } else if (view === 'home' || view === 'login') {
       html = renderHome(homeQuery);
@@ -968,18 +951,23 @@
     if (a === 'filter') { adminState.filter = act.getAttribute('data-val'); render(); return; }
     if (a === 'status') {
       var id = act.getAttribute('data-id'), val = act.getAttribute('data-val');
-      var list = orders().map(function (o) { if (o.id === id) o.status = val; return o; });
+      var who = (session() || {}).name || '';
+      var list = orders().map(function (o) {
+        if (o.id === id) {
+          o.status = val;
+          if (val === 'done') { o.executedBy = who; o.executedAt = nowISO(); }
+        }
+        return o;
+      });
       saveOrders(list);
       toast(val === 'done' ? 'تم تعليم الطلب كمنفّذ' : val === 'cancel' ? 'الطلب اتلغى' : 'الطلب رجع جديد');
       render();
       return;
     }
     if (a === 'logout') {
-      var s = session() || {};
-      s.admin = false;
-      saveSession(s);
+      saveSession(null);
       adminState = { filter: 'all', q: '' };
-      location.hash = '#/';
+      location.hash = '#/login';
       render();
       return;
     }
@@ -997,25 +985,27 @@
       if (!isMobile(phone)) { var ep = document.getElementById('err_phone'); ep.textContent = 'رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015'; ep.hidden = false; ok = false; }
       else { document.getElementById('err_phone').hidden = true; }
       if (!ok) return;
-      var prev = session() || {};
-      saveSession({ name: name, phone: digits(phone), admin: !!prev.admin });
+      saveSession({ role: 'customer', name: name, phone: digits(phone) });
       toast('أهلاً ' + name);
       render();
       return;
     }
-    if (f.id === 'admin-form') {
-      var s = settings();
-      var u = (document.getElementById('ad_user').value || '').trim();
-      var p = document.getElementById('ad_pass').value || '';
-      if (u !== s.adminUser || p !== s.adminPass) {
-        var err = document.getElementById('err_admin');
-        err.textContent = 'اسم المستخدم أو كلمة السر غلط';
-        err.hidden = false;
+    if (f.id === 'role-form') {
+      var role = f.getAttribute('data-role');
+      var cfg = settings();
+      var u = (document.getElementById('rl_user').value || '').trim();
+      var pw = document.getElementById('rl_pass').value || '';
+      var wantU = role === 'manager' ? cfg.managerUser : cfg.staffUser;
+      var wantP = role === 'manager' ? cfg.managerPass : cfg.staffPass;
+      if (u !== wantU || pw !== wantP) {
+        var er = document.getElementById('err_role');
+        er.textContent = 'اسم المستخدم أو كلمة السر غلط';
+        er.hidden = false;
         return;
       }
-      var ses = session() || { name: 'الإدارة', phone: '' };
-      ses.admin = true;
-      saveSession(ses);
+      saveSession({ role: role, name: role === 'manager' ? 'المدير' : 'الموظف', phone: '' });
+      adminState = { filter: 'all', q: '' };
+      location.hash = role === 'manager' ? '#/manager' : '#/staff';
       render();
       return;
     }
@@ -1031,7 +1021,9 @@
         storeNote: document.getElementById('st_store').value || DEFAULT_SETTINGS.storeNote
       };
       var np = document.getElementById('st_pass').value;
-      if (np) patch.adminPass = np;
+      if (np) patch.managerPass = np;
+      var nsp = document.getElementById('st_staff').value;
+      if (nsp) patch.staffPass = nsp;
       saveSettings(patch);
       toast('الإعدادات اتحفظت');
       location.hash = '#/admin';
